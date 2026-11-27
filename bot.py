@@ -115,7 +115,7 @@ auto_group = app_commands.Group(name="auto", description="Автоотправк
 @app_commands.describe(preset="Какой текст слать", hours="Как часто (в часах)")
 @app_commands.autocomplete(preset=preset_ac)
 async def auto_on(inter: discord.Interaction, preset: str,
-                  hours: app_commands.Range[float, 0.25, 168] = 3.0):
+                  hours: app_commands.Range[float, 0.25, 168.0] = 3.0):
     if preset not in data["presets"]:
         return await inter.response.send_message("Нет такого пресета.", ephemeral=True)
     ch = client.get_channel(inter.channel_id) if inter.guild_id else None
